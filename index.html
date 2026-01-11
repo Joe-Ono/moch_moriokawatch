@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KIZUNA 見守りダッシュボード（PCモック）</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #52616b;
+      --border: #d9dee5;
+      --accent: #2b6cb0;
+      --green: #2f855a;
+      --orange: #c05621;
+      --danger: #c53030;
+      --shadow: 0 8px 22px rgba(0,0,0,0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans JP", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .layout {
+      max-width: 1200px;
+      margin: 32px auto;
+      padding: 0 24px 48px;
+      display: grid;
+      gap: 16px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    h1 { margin: 0; font-size: 24px; letter-spacing: 0.01em; }
+    .breadcrumbs { color: var(--muted); font-size: 13px; }
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) 140px;
+      gap: 10px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 14px 16px;
+    }
+    .control label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    select, input[type="date"], button {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.primary:hover { opacity: 0.95; }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .stat .icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: grid; place-items: center; color: #fff; font-size: 18px; font-weight: 700;
+    }
+    .stat .value { font-size: 20px; font-weight: 800; margin: 0; }
+    .stat .label { color: var(--muted); font-size: 13px; margin: 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: #fff;
+    }
+    th, td {
+      border: 1px solid #d5d9df;
+      padding: 10px 8px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th { background: #f1f3f6; font-weight: 700; font-size: 13px; }
+    tr:nth-child(even) td { background: #fafbff; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .pill.green { background: #e6fffa; color: var(--green); }
+    .pill.orange { background: #fff4e6; color: var(--orange); }
+    .pill.gray { background: #edf2f7; color: var(--muted); }
+    .status-ok { color: var(--green); font-weight: 700; }
+    .status-warn { color: var(--orange); font-weight: 700; }
+    .status-bad { color: var(--danger); font-weight: 700; }
+    .note { color: var(--muted); font-size: 13px; margin: 0; }
+    .icon-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--accent); display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <header>
+      <div>
+        <div class="breadcrumbs">見守りダッシュボード / 盛岡市簡易版</div>
+        <h1>介護予防イベント × 見守り（デモ）</h1>
+      </div>
+      <div class="pill gray">民生委員・家族・地域包括向け</div>
+    </header>
+
+    <section class="card filters">
+      <div class="control">
+        <label>担当エリア</label>
+        <select>
+          <option>南仙北二丁目</option>
+          <option>仙北一丁目</option>
+          <option>本宮</option>
+        </select>
+      </div>
+      <div class="control">
+        <label>民生委員</label>
+        <select>
+          <option>佐藤さん（仮）</option>
+        </select>
+      </div>
+      <div class="control">
+        <label>地域包括支援センター</label>
+        <select>
+          <option>イーハトーブ地域包括支援センター</option>
+        </select>
+      </div>
+      <div class="control">
+        <label>表示期間</label>
+        <input type="date" value="2025-03-01" />
+      </div>
+      <div class="control">
+        <label>&nbsp;</label>
+        <button class="primary">更新</button>
+      </div>
+    </section>
+
+    <section class="summary">
+      <div class="card stat">
+        <div class="icon" style="background:#2b6cb0;">👥</div>
+        <div>
+          <p class="value">5人</p>
+          <p class="label">見守り対象（民生委員）</p>
+        </div>
+      </div>
+      <div class="card stat">
+        <div class="icon" style="background:#2f855a;">📱</div>
+        <div>
+          <p class="value">4/5</p>
+          <p class="label">アプリ稼働（バッテリー残）</p>
+        </div>
+      </div>
+      <div class="card stat">
+        <div class="icon" style="background:#c05621;">🚶</div>
+        <div>
+          <p class="value">8,791歩</p>
+          <p class="label">今月平均歩数（中央値）</p>
+        </div>
+      </div>
+      <div class="card stat">
+        <div class="icon" style="background:#718096;">🛰️</div>
+        <div>
+          <p class="value">○ 4名 / ー 1名</p>
+          <p class="label">現在地（同意者のみ）</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 style="margin:0 0 10px;">対象者一覧（デモデータ）</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>名前</th>
+            <th>年齢</th>
+            <th>住所</th>
+            <th>3日間アプリ対話利用回数</th>
+            <th>3日間アプリ投稿回数</th>
+            <th>バッテリー残量</th>
+            <th>先月平均歩数</th>
+            <th>今月平均歩数</th>
+            <th>3日間無反応</th>
+            <th>行事参加</th>
+            <th>備考（家族より）</th>
+            <th>備考（ケア担当より）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>A</td>
+            <td>65</td>
+            <td>南仙北二丁目-26-1</td>
+            <td>7</td>
+            <td>3</td>
+            <td class="status-ok">64%</td>
+            <td>9878</td>
+            <td>8791</td>
+            <td>10</td>
+            <td>10</td>
+            <td class="note">元気に体操、少し膝が痛そう</td>
+            <td class="note">通院を提案すべきか？</td>
+          </tr>
+          <tr>
+            <td>B</td>
+            <td>90</td>
+            <td>南仙北二丁目1-6</td>
+            <td>3</td>
+            <td>1</td>
+            <td class="status-warn">30%</td>
+            <td>4356</td>
+            <td>3487</td>
+            <td></td>
+            <td>17</td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>C</td>
+            <td>80</td>
+            <td>南仙北二丁目3-2</td>
+            <td>0</td>
+            <td>2</td>
+            <td class="status-warn">27%</td>
+            <td>2435</td>
+            <td>1930</td>
+            <td></td>
+            <td>8</td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>D</td>
+            <td>75</td>
+            <td>南仙北二丁目4-22</td>
+            <td>13</td>
+            <td>5</td>
+            <td class="status-ok">47%</td>
+            <td>4533</td>
+            <td>3791</td>
+            <td>10</td>
+            <td>10</td>
+            <td class="note">情報共有しました</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>E</td>
+            <td>77</td>
+            <td>南仙北二丁目3-11</td>
+            <td>ー</td>
+            <td>ー</td>
+            <td>ー</td>
+            <td>ー</td>
+            <td>ー</td>
+            <td><span class="icon-dot"></span></td>
+            <td>2</td>
+            <td class="note">最近お出かけが少ない</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:10px;">※位置情報は同意者のみリアルタイム表示（デモでは○/ーで表示）。</p>
+    </section>
+  </div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
